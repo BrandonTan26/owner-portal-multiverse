@@ -2,671 +2,517 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BrandRetailCortex - Owner Central Hub v2.1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BrandRetailCortex.store - Client Portal</title>
+
+  <!-- PWA COMPATIBILITY -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f5f3ff" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="logo.jpeg">
+
+  <!-- FONT & ICONS -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
+    /* =========================================
+       THEME 1: LIGHT MODE (VIOLET GRADIENT)
+       ========================================= */
     :root {
-      --bg: #070a14;
-      --sidebar-bg: #0b1120;
-      --card-bg: rgba(15, 23, 42, 0.75);
-      --card-border: rgba(255, 255, 255, 0.08);
+      --bg: #f5f3ff;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(139, 92, 246, 0.2);
+      --text: #1e1b4b;
+      --text-muted: #6b7280;
+      --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+      --primary: #8b5cf6;
+      --card-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #b45309;
+    }
+    
+    /* =========================================
+       THEME 2: DARK MODE (DEEP BLUE)
+       ========================================= */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.6);
+      --card-border: rgba(56, 189, 248, 0.15);
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --accent-grad: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
-      --accent-glow: rgba(168, 85, 247, 0.25);
-      --primary: #06b6d4;
-      --input-bg: rgba(2, 6, 23, 0.7);
-      --badge-bg: rgba(255, 255, 255, 0.05);
-      --danger: #f43f5e;
-      --success: #10b981;
-      --warning: #f59e0b;
+      --accent-grad: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      --primary: #38bdf8;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --input-bg: rgba(15, 23, 42, 0.8);
+      --warning-bg: rgba(245, 158, 11, 0.1);
+      --warning-border: rgba(245, 158, 11, 0.2);
+      --warning-text: #fbbf24;
     }
-
-    [data-theme="light"] {
-      --bg: #f1f5f9;
-      --sidebar-bg: #ffffff;
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --card-border: rgba(0, 0, 0, 0.08);
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent-grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-      --accent-glow: rgba(99, 102, 241, 0.15);
-      --primary: #6366f1;
-      --input-bg: #f8fafc;
-      --badge-bg: #e2e8f0;
-    }
-
+    
+    /* =========================================
+       THEME 3: NEON MODE (CYBERPUNK)
+       ========================================= */
     [data-theme="neon"] {
-      --bg: #020205;
-      --sidebar-bg: #060713;
-      --card-bg: rgba(10, 11, 26, 0.9);
-      --card-border: rgba(255, 0, 127, 0.35);
-      --text: #00f0ff;
-      --text-muted: #ff77c6;
-      --accent-grad: linear-gradient(135deg, #ff007f 0%, #00f0ff 100%);
-      --accent-glow: rgba(255, 0, 127, 0.4);
-      --primary: #ff007f;
-      --input-bg: rgba(18, 14, 36, 0.85);
-      --badge-bg: rgba(255, 0, 127, 0.1);
+      --bg: #03050a;
+      --card-bg: rgba(10, 14, 25, 0.4);
+      --card-border: rgba(0, 242, 254, 0.2);
+      --text: #ffffff;
+      --text-muted: #8ea5c8;
+      --accent-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #9b51e0 100%);
+      --primary: #00f2fe;
+      --card-shadow: 0 10px 40px rgba(0, 242, 254, 0.1);
+      --input-bg: rgba(5, 8, 15, 0.8);
+      --warning-bg: rgba(245, 158, 11, 0.1);
+      --warning-border: rgba(245, 158, 11, 0.2);
+      --warning-text: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; transition: 0.3s; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; position: relative; transition: all 0.5s ease; }
 
-    #adminAuth {
-      position: fixed; inset: 0; background: var(--bg); z-index: 99999;
-      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+    body::before {
+      content: ""; position: fixed; top: -10%; left: 10%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      opacity: 0.1; filter: blur(100px); pointer-events: none; z-index: 0;
+      animation: pulseGlow 6s infinite alternate; transition: all 0.5s ease;
     }
-    .auth-card-modal {
-      background: var(--card-bg); padding: 40px; border-radius: 28px;
-      border: 1px solid var(--card-border); text-align: center; width: 380px;
-      box-shadow: 0 25px 60px var(--accent-glow);
-    }
-    .auth-card-modal input {
-      width: 100%; padding: 14px; margin: 20px 0; border-radius: 14px;
-      border: 1px solid var(--card-border); background: var(--input-bg);
-      color: var(--text); text-align: center; font-size: 18px; outline: none; letter-spacing: 2px;
-    }
+    @keyframes pulseGlow { 0% { opacity: 0.05; transform: scale(0.9); } 100% { opacity: 0.15; transform: scale(1.1); } }
 
-    .sidebar {
-      width: 290px; background: var(--sidebar-bg); border-right: 1px solid var(--card-border);
-      display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 100;
+    #loadingScreen { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: 0.3s; }
+    
+    .top-nav {
+      background: var(--card-bg); border-bottom: 1px solid var(--card-border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
     }
-    .sidebar.closed { margin-left: -290px; }
-    .side-header {
-      padding: 24px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--card-border);
-    }
-    .side-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; }
-    .side-brand i { color: var(--primary); }
-    .side-nav { flex: 1; padding: 20px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-    .nav-link {
-      padding: 14px 18px; border-radius: 14px; cursor: pointer; color: var(--text-muted);
-      display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700;
-      transition: 0.2s;
-    }
-    .nav-link-left { display: flex; align-items: center; gap: 12px; }
-    .nav-link:hover, .nav-link.active { background: var(--accent-grad); color: #fff; box-shadow: 0 8px 20px var(--accent-glow); }
-    .nav-pill-count { background: var(--badge-bg); padding: 2px 8px; border-radius: 8px; font-size: 11px; }
-    .side-footer { padding: 16px; border-top: 1px solid var(--card-border); }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-nav { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .brand-title { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
 
-    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
-    .top-header {
-      height: 72px; border-bottom: 1px solid var(--card-border);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
-      background: var(--sidebar-bg); backdrop-filter: blur(10px);
-    }
-    .top-left { display: flex; align-items: center; gap: 16px; }
-    .toggle-sidebar-btn {
-      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--card-border);
-      background: var(--card-bg); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; color: var(--text);
-    }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .toggle-box { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 20px; display: flex; padding: 3px; gap: 3px; }
+    .togg-btn { background: none; border: none; color: var(--text-muted); padding: 6px 10px; border-radius: 16px; cursor: pointer; font-size: 12px; transition: 0.3s; }
+    .togg-btn.active { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
 
-    .theme-toggle-box {
-      background: var(--input-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; display: flex; padding: 3px; gap: 4px;
-    }
-    .theme-btn {
-      background: none; border: none; color: var(--text-muted); padding: 6px 12px;
-      border-radius: 14px; cursor: pointer; font-size: 13px; transition: 0.2s;
-    }
-    .theme-btn.active { background: var(--accent-grad); color: #fff; }
+    .portal-container { width: 100%; margin: 0 auto; padding: 20px; position: relative; z-index: 1; max-width: 1200px; }
 
-    .btn {
-      padding: 10px 16px; border-radius: 12px; border: none; cursor: pointer;
-      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
-      transition: transform 0.15s, box-shadow 0.15s;
+    #warningExpBanner {
+      background: var(--warning-bg); border: 1px solid var(--warning-border);
+      border-radius: 16px; padding: 14px 18px; margin-bottom: 20px; display: none;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-sync { background: var(--accent-grad); color: white; box-shadow: 0 4px 15px var(--accent-glow); }
-    .btn-acc { background: var(--success); color: white; }
-    .btn-rej { background: var(--danger); color: white; }
-    .btn-extend { background: var(--warning); color: white; }
-    .btn-logout { background: rgba(244, 63, 94, 0.12); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .warning-left { display: flex; align-items: center; gap: 10px; color: var(--warning-text); }
+    .real-img-small { width: 32px; height: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
 
-    .content-body { flex: 1; padding: 28px; overflow-y: auto; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 26px; }
-    .kpi-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: space-between;
-      backdrop-filter: blur(12px); box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    .card-info {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px;
+      padding: 24px; margin-bottom: 30px; box-shadow: var(--card-shadow); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
     }
-    .kpi-info h5 { font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
-    .kpi-info h2 { font-size: 28px; font-weight: 900; }
-    .kpi-icon {
-      width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; background: var(--badge-bg); color: var(--primary);
+    .kode-badge { background: rgba(139, 92, 246, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
+    [data-theme="dark"] .kode-badge { background: rgba(56, 189, 248, 0.15); }
+    [data-theme="neon"] .kode-badge { background: rgba(0, 242, 254, 0.15); }
+
+    .info-sewa-box {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 14px;
+      padding: 12px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.6;
     }
 
-    .card-panel {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 24px; padding: 26px; backdrop-filter: blur(12px); margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
-    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-    .panel-header h3 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .panel-badge { background: var(--badge-bg); font-size: 11px; padding: 4px 10px; border-radius: 8px; color: var(--text-muted); }
+    .modules-grid { display: grid; gap: 24px; width: 100%; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 
-    .table-responsive { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
-      padding: 14px 16px; text-align: left; color: var(--text-muted); font-weight: 700;
-      border-bottom: 1px solid var(--card-border); font-size: 11px; text-transform: uppercase;
+    .module-card {
+      position: relative; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 28px; padding: 30px 24px; 
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: var(--card-shadow); backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
     }
-    td { padding: 16px; border-bottom: 1px solid var(--card-border); vertical-align: middle; }
-    tbody tr:hover { background: var(--badge-bg); }
 
-    .chip { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .chip-green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-    .chip-amber { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-    .chip-cyan { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+    .module-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: var(--accent-grad); opacity: 0; transition: 0.4s;
+    }
 
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
-      align-items: center; justify-content: center; z-index: 10000; backdrop-filter: blur(6px);
+    .module-card:hover {
+      transform: translateY(-8px); border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1), 0 0 20px rgba(139, 92, 246, 0.2);
     }
-    .modal-box {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 24px; padding: 30px; width: 420px; box-shadow: 0 25px 60px var(--accent-glow);
+    [data-theme="neon"] .module-card:hover { box-shadow: 0 20px 50px rgba(0, 242, 254, 0.2); }
+    .module-card:hover::before { opacity: 1; }
+
+    .real-icon-stage {
+      position: relative; width: 120px; height: 120px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center;
     }
+    
+    .real-mod-img {
+      width: 90px; height: 90px; object-fit: contain;
+      filter: drop-shadow(0 15px 15px rgba(0,0,0,0.25));
+      animation: floatImage 4s ease-in-out infinite;
+      position: relative; z-index: 2;
+    }
+    @keyframes floatImage { 
+      0% { transform: translateY(0px); } 
+      50% { transform: translateY(-12px); } 
+      100% { transform: translateY(0px); } 
+    }
+
+    .real-icon-stage::after {
+      content: ''; position: absolute; bottom: 0px; width: 70px; height: 10px;
+      background: var(--icon-glow, var(--primary)); filter: blur(15px); border-radius: 50%;
+      opacity: 0.6; animation: breatheGlow 4s ease-in-out infinite; z-index: 1;
+    }
+    @keyframes breatheGlow { 
+      0% { opacity: 0.4; transform: scale(0.9); } 
+      50% { opacity: 0.8; transform: scale(1.3); } 
+      100% { opacity: 0.4; transform: scale(0.9); } 
+    }
+
+    .mod-title { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 8px; text-transform: uppercase; }
+    .mod-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; font-weight: 500; margin-bottom: 24px; padding: 0 10px; }
+
+    .kredensial-box {
+      width: 100%; background: var(--input-bg); border: 1px dashed var(--card-border);
+      border-radius: 14px; padding: 14px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+    }
+
+    .btn-launch-modern {
+      width: 100%; background: rgba(139, 92, 246, 0.1); color: var(--primary);
+      border: 1px solid var(--primary); border-radius: 14px; padding: 14px;
+      font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all 0.3s;
+    }
+    [data-theme="dark"] .btn-launch-modern { background: rgba(56, 189, 248, 0.1); }
+    [data-theme="neon"] .btn-launch-modern { background: rgba(0, 242, 254, 0.1); }
+    
+    .module-card:hover .btn-launch-modern {
+      background: var(--accent-grad); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); letter-spacing: 1px;
+    }
+
+    /* AUTH & MODALS */
+    #authContainer { width: 100%; max-width: 500px; margin: 40px auto; }
+    .auth-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 28px; padding: 30px; backdrop-filter: blur(12px); box-shadow: var(--card-shadow); }
+    .form-input { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); padding: 14px; border-radius: 12px; color: var(--text); outline: none; margin-bottom: 16px; font-size: 14px; transition: 0.3s; }
+    .form-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(139,92,246,0.1); }
+    .btn-auth { width: 100%; background: var(--accent-grad); color: #fff; border: none; padding: 16px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+    .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+    #iframeViewerModal { position: fixed; inset: 0; background: var(--bg); z-index: 99998; display: none; flex-direction: column; }
+    .viewer-header { height: 60px; background: var(--card-bg); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; backdrop-filter: blur(16px); }
+    .btn-viewer-back { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text); padding: 8px 16px; border-radius: 12px; cursor: pointer; font-weight: 800; font-size: 12px; transition: 0.2s; }
+    .btn-viewer-back:hover { background: var(--text); color: var(--bg); }
+    #internalFrame { width: 100%; height: calc(100vh - 60px); border: none; }
   </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
 
-  <!-- ADMIN AUTH -->
-  <div id="adminAuth">
-    <div class="auth-card-modal">
-      <div style="width: 70px; height: 70px; margin: 0 auto 16px; border-radius: 20px; background: var(--badge-bg); display: flex; align-items: center; justify-content: center;">
-        <i class="fa-solid fa-shield-halved fa-2x" style="color: var(--primary);"></i>
-      </div>
-      <h2 style="font-size: 22px; font-weight: 900;">CORTEX CENTRAL HUB</h2>
-      <p style="color: var(--text-muted); font-size: 13px; margin-top: 6px;">Enterprise Command Center V.2.1</p>
-      <input type="password" id="inputPinAdmin" placeholder="Masukan User" autofocus>
-      <button class="btn btn-sync" style="width: 100%; justify-content: center; padding: 14px; border-radius: 14px;" onclick="verifyOwner()">
-        <i class="fa-solid fa-key"></i> Buka Akses Pusat
-      </button>
-    </div>
+  <div id="loadingScreen">
+    <img src="logo.jpeg" alt="Logo" style="width: 70px; height: 70px; border-radius: 18px; box-shadow: var(--card-shadow); margin-bottom: 10px;">
+    <!-- REAL IMAGE LOADING -->
+    <img src="https://img.icons8.com/fluency/96/artificial-intelligence.png" class="real-mod-img" style="width: 70px; height: 70px;">
+    <span style="font-size: 12px; letter-spacing: 3px; font-weight: 800; color: var(--primary);">INITIALIZING CORTEX...</span>
   </div>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-    <div class="side-header">
-      <div class="side-brand">
-        <i class="fa-solid fa-cube fa-lg"></i>
-        <span>BRC HUB V.2.1</span>
+  <header class="top-nav">
+    <div class="brand-left">
+      <img src="logo.jpeg" alt="Logo Brand" class="brand-logo-nav">
+      <span class="brand-title">CORTEX ENTERPRISE</span>
+    </div>
+    <div class="top-actions">
+      <div class="toggle-box">
+        <button class="togg-btn active theme-opt" onclick="setTheme('light', this)" title="Light Violet"><i class="fa-solid fa-sun"></i></button>
+        <button class="togg-btn theme-opt" onclick="setTheme('dark', this)" title="Dark Blue"><i class="fa-solid fa-moon"></i></button>
+        <button class="togg-btn theme-opt" onclick="setTheme('neon', this)" title="Neon Cyberpunk"><i class="fa-solid fa-bolt"></i></button>
       </div>
-      <div class="toggle-sidebar-btn" onclick="toggleSidebar()">
-        <i class="fa-solid fa-xmark"></i>
+      <div id="headerUserInfo" style="display:none; align-items:center; gap:10px;">
+        <button onclick="handleLogout()" style="background:rgba(225,29,72,0.1); color:#e11d48; border:1px solid rgba(225,29,72,0.2); padding:8px 12px; border-radius:12px; cursor:pointer; font-weight:bold; transition:0.2s;"><i class="fa-solid fa-power-off"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="authSection" class="portal-container">
+    <div id="authContainer">
+      <div style="text-align:center; margin-bottom: 30px;">
+        <img src="https://img.icons8.com/fluency/96/fingerprint.png" class="real-mod-img">
+        <h1 style="font-size: 28px; font-weight: 900; margin-top:10px;">Login <span style="color:var(--primary);">Gateway</span></h1>
+      </div>
+      <div class="auth-card">
+        <form id="formLogin" onsubmit="handleLogin(event)">
+          <input type="text" id="loginKode" class="form-input" placeholder="Masukkan ID Store..." required>
+          <input type="password" id="loginPin" class="form-input" placeholder="Security PIN ••••••" required>
+          <button type="submit" class="btn-auth">START SESSION</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main id="portalDashboard" class="portal-container" style="display:none;">
+    
+    <div id="warningExpBanner">
+      <div class="warning-left">
+        <img src="https://img.icons8.com/fluency/48/box-important.png" class="real-img-small">
+        <div>
+          <strong style="display:block; font-size:13px;">Pemberitahuan Layanan</strong>
+          <span style="font-size:12px;" id="warningExpMsg">Masa sewa layanan akan segera berakhir.</span>
+        </div>
+      </div>
+      <div>
+        <span class="kode-badge" style="background:#fef3c7; color:#b45309; padding:6px 12px; font-size:12px;" id="badgeSisaHari">Sisa: - Hari</span>
       </div>
     </div>
 
-    <nav class="side-nav">
-      <div class="nav-link active" onclick="showSection('secPendaftaran', this)">
-        <div class="nav-link-left"><i class="fa-solid fa-user-plus"></i> <span>ACC Pendaftaran</span></div>
-        <span class="nav-pill-count" id="countBadgePending">0</span>
+    <section class="card-info">
+      <div style="display:flex; align-items:center; gap:20px;">
+        <img src="https://img.icons8.com/fluency/96/shop.png" class="real-mod-img" style="width: 70px; height: 70px; animation-duration: 5s;">
+        <div>
+          <h2 style="font-size:24px; font-weight:900; text-transform:uppercase;" id="cardTokoName">TOKO</h2>
+          <div style="color:var(--text-muted); font-size:13px; font-weight:700; margin-top:4px;">
+            STORE ID: <span id="cardTokoKode" class="kode-badge">-</span>
+          </div>
+        </div>
       </div>
-      <div class="nav-link" onclick="showSection('secUserAktif', this)">
-        <div class="nav-link-left"><i class="fa-solid fa-store"></i> <span>User Aktif</span></div>
-        <span class="nav-pill-count" id="countBadgeAktif">0</span>
-      </div>
-      <div class="nav-link" onclick="showSection('secUserHabis', this)">
-        <div class="nav-link-left"><i class="fa-solid fa-hourglass-half"></i> <span>User Mau Habis</span></div>
-        <span class="nav-pill-count" id="countBadgeHabis" style="color:var(--warning);">0</span>
-      </div>
-      <div class="nav-link" onclick="showSection('secDataUser', this)">
-        <div class="nav-link-left"><i class="fa-solid fa-mobile-screen-button"></i> <span>Data Device & GPS</span></div>
-      </div>
-      <div class="nav-link" onclick="showSection('secPengaturan', this)">
-        <div class="nav-link-left"><i class="fa-solid fa-sliders"></i> <span>Pengaturan Modul</span></div>
-        <span class="nav-pill-count" id="countBadgeModules">0</span>
-      </div>
-    </nav>
-
-    <div class="side-footer">
-      <button class="btn btn-logout" style="width: 100%; justify-content: center; padding: 12px; border-radius: 12px;" onclick="handleLogoutOwner()">
-        <i class="fa-solid fa-power-off"></i> Logout Owner
-      </button>
-    </div>
-  </aside>
-
-  <!-- MAIN DASHBOARD -->
-  <div class="main">
-    <header class="top-header">
-      <div class="top-left">
-        <div class="toggle-sidebar-btn" onclick="toggleSidebar()">
-          <i class="fa-solid fa-bars"></i>
+      
+      <div class="info-sewa-box">
+        <div style="margin-bottom: 4px;">
+          <i class="fa-solid fa-cube" style="color:var(--primary);"></i> Paket: <strong id="paketTxt" style="color:var(--text);">-</strong>
         </div>
         <div>
-          <h3 id="pageTitle" style="font-size: 16px; font-weight: 800;">ACC Permohonan Pendaftaran</h3>
-          <div style="font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
-            <span style="width:6px; height:6px; border-radius:50%; background:var(--success); display:inline-block;"></span>
-            CORTEX NODE ENGINE: ONLINE 24/7
-          </div>
+          <i class="fa-regular fa-calendar-check" style="color:var(--primary);"></i> Berakhir: <strong id="tglBerakhir" style="color:var(--text);">-</strong>
         </div>
       </div>
+    </section>
 
-      <div class="top-actions">
-        <!-- 3 MODE THEME TOGGLE -->
-        <div class="theme-toggle-box">
-          <button class="theme-btn" onclick="setTheme('light', this)"><i class="fa-solid fa-sun"></i></button>
-          <button class="theme-btn active" onclick="setTheme('dark', this)"><i class="fa-solid fa-moon"></i></button>
-          <button class="theme-btn" onclick="setTheme('neon', this)"><i class="fa-solid fa-bolt"></i></button>
-        </div>
-
-        <button class="btn btn-sync" onclick="loadData()"><i class="fa-solid fa-rotate"></i> Sync Realtime</button>
-        <button class="btn btn-logout" onclick="handleLogoutOwner()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</button>
-      </div>
-    </header>
-
-    <main class="content-body">
-      <!-- TOP METRIC CARDS -->
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-info"><h5>Pending ACC</h5><h2 id="kpiPending">0</h2></div>
-          <div class="kpi-icon" style="color:#06b6d4;"><i class="fa-solid fa-user-clock"></i></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-info"><h5>Toko Aktif</h5><h2 id="kpiAktif">0</h2></div>
-          <div class="kpi-icon" style="color:var(--success);"><i class="fa-solid fa-circle-check"></i></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-info"><h5>Masa Sewa Kritis</h5><h2 id="kpiHabis">0</h2></div>
-          <div class="kpi-icon" style="color:var(--warning);"><i class="fa-solid fa-bell"></i></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-info"><h5>Modul Web Aktif</h5><h2 id="kpiModul">0</h2></div>
-          <div class="kpi-icon" style="color:#a855f7;"><i class="fa-solid fa-cubes"></i></div>
-        </div>
-      </section>
-
-      <!-- 1. ACC Pendaftaran -->
-      <div id="secPendaftaran" class="section">
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-clipboard-check" style="color:var(--primary);"></i> Permohonan Masuk Client</h3>
-            <span class="panel-badge">Menunggu Verifikasi & Persetujuan</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>Kode Toko</th><th>Nama Toko</th><th>No. WhatsApp</th><th>Paket Langganan</th><th>Lokasi GPS</th><th>Aksi Keputusan</th></tr>
-              </thead>
-              <tbody id="tbodyPending"></tbody>
-            </table>
-          </div>
-        </div>
+    <section>
+      <div style="margin-bottom: 24px; display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:22px; font-weight:900;">ACTIVE MODULES</h2>
+        <span class="kode-badge" id="totalModulBadge">0 Nodes</span>
       </div>
 
-      <!-- 2. User Aktif -->
-      <div id="secUserAktif" class="section" style="display:none;">
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-shield-check" style="color:var(--success);"></i> Daftar Toko Aktif</h3>
-            <span class="panel-badge">Kendali Akses Penuh</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>Kode Toko</th><th>Nama Toko</th><th>Durasi</th><th>Kadaluarsa</th><th>Kontrol & Hapus</th></tr>
-              </thead>
-              <tbody id="tbodyAktif"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      <!-- CONTAINER UNTUK MODULES -->
+      <div class="modules-grid" id="modulesContainer"></div>
+    </section>
+  </main>
 
-      <!-- 3. User Mau Habis -->
-      <div id="secUserHabis" class="section" style="display:none;">
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--warning);"></i> Peringatan Masa Sewa (&le; 7 Hari)</h3>
-            <span class="panel-badge">Perpanjangan Cepat</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>Kode Toko</th><th>Nama Toko</th><th>Sisa Waktu</th><th>Aksi Perpanjang</th></tr>
-              </thead>
-              <tbody id="tbodyHabis"></tbody>
-            </table>
-          </div>
-        </div>
+  <div id="iframeViewerModal">
+    <div class="viewer-header">
+      <button onclick="closeModuleViewer()" class="btn-viewer-back"><i class="fa-solid fa-arrow-left"></i> BACK</button>
+      <span style="font-weight:900; font-size:14px; letter-spacing:1px; color:var(--primary);" id="viewerModulTitle">MODUL</span>
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:900; color:#10b981; background:rgba(16,185,129,0.1); padding:6px 12px; border-radius:8px;">
+        <i class="fa-solid fa-shield-halved"></i> SECURED
       </div>
-
-      <!-- 4. Data Pengguna & GPS -->
-      <div id="secDataUser" class="section" style="display:none;">
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-fingerprint" style="color:var(--primary);"></i> Security Node: Device & GPS Toko</h3>
-            <span class="panel-badge">Hapus Permanen Data Dummy / Test</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>Kode</th><th>Toko</th><th>Device ID</th><th>Info HP</th><th>Titik Google Maps</th><th>Aksi</th></tr>
-              </thead>
-              <tbody id="tbodyDevice"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Pengaturan Modul Web (Bisa Hapus Permanen) -->
-      <div id="secPengaturan" class="section" style="display:none;">
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> Tambah Modul Web Baru</h3>
-            <span class="panel-badge">Tersinkronisasi Terpusat ke Semua HP Klien</span>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 2fr auto; gap: 14px; margin-top: 10px;">
-            <input type="text" id="modName" placeholder="Nama Modul (Contoh: POS Kasir)" style="padding:14px; border-radius:12px; border:1px solid var(--card-border); background:var(--input-bg); color:var(--text); outline:none;">
-            <input type="text" id="modUrl" placeholder="URL Web Modul (https://...)" style="padding:14px; border-radius:12px; border:1px solid var(--card-border); background:var(--input-bg); color:var(--text); outline:none;">
-            <button class="btn btn-sync" onclick="saveModule()"><i class="fa-solid fa-cloud-arrow-up"></i> Simpan Modul</button>
-          </div>
-        </div>
-
-        <div class="card-panel">
-          <div class="panel-header">
-            <h3><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Katalog Modul Web Tersimpan</h3>
-            <span class="panel-badge">Hapus Permanen Dari Semua Portal Klien</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>ID Modul</th><th>Nama Modul</th><th>URL Tautan Modul</th><th>Aksi Hapus</th></tr>
-              </thead>
-              <tbody id="tbodyModules"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- MODAL ACC DURASI -->
-  <div class="modal-overlay" id="accModal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="font-size:18px; font-weight:800;">Konfirmasi Durasi Sewa</h3>
-        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeAccModal()"></i>
-      </div>
-      <p style="color:var(--text-muted); font-size:13px; margin-bottom:18px;">Pilih durasi aktivasi akun:</p>
-      
-      <select id="modalDurasiSelect" style="width:100%; padding:14px; border-radius:12px; background:var(--input-bg); color:var(--text); border:1px solid var(--card-border); margin-bottom:20px; outline:none; font-weight:700;">
-        <option value="1 BULAN">1 Bulan</option>
-        <option value="3 BULAN">3 Bulan</option>
-        <option value="6 BULAN">6 Bulan</option>
-        <option value="PERMANENT">Permanent</option>
-      </select>
-
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn" onclick="closeAccModal()" style="background:var(--badge-bg); color:var(--text);">Batal</button>
-        <button class="btn btn-acc" onclick="submitAccConfirm()"><i class="fa-solid fa-check"></i> Konfirmasi & Aktifkan</button>
-      </div>
+    </div>
+    <div class="iframe-box">
+      <iframe id="internalFrame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-modals"></iframe>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzuN1LXzT2Jh963ob1LnxuxBdGsjzk6fNbP7hd-oggHZtHtiXuo9nAs47z1yrFqfOo1kQ/exec";
-    let targetKodeSelected = null;
+    
+    let localDeviceId = localStorage.getItem("_brc_device_id") || ('DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase());
+    localStorage.setItem("_brc_device_id", localDeviceId);
 
     function setTheme(mode, elem) {
       document.body.setAttribute('data-theme', mode);
-      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-      elem.classList.add('active');
-      localStorage.setItem('_brc_owner_theme', mode);
+      document.querySelectorAll('.theme-opt').forEach(b => b.classList.remove('active'));
+      if (elem) elem.classList.add('active');
+      localStorage.setItem('_brc_theme', mode);
+      
+      const meta = document.getElementById('metaThemeColor');
+      if (mode === 'light') meta.content = '#f5f3ff';
+      if (mode === 'dark') meta.content = '#0f172a';
+      if (mode === 'neon') meta.content = '#03050a';
     }
 
-    const savedTheme = localStorage.getItem('_brc_owner_theme');
-    if (savedTheme) {
-      document.body.setAttribute('data-theme', savedTheme);
-      setTimeout(() => {
-        document.querySelectorAll('.theme-btn').forEach(b => {
-          if (b.getAttribute('onclick').includes(savedTheme)) b.classList.add('active');
-          else b.classList.remove('active');
-        });
-      }, 50);
-    }
+    const savedTheme = localStorage.getItem('_brc_theme') || 'light';
+    const themeBtnMap = { 'light': 0, 'dark': 1, 'neon': 2 };
+    document.body.setAttribute('data-theme', savedTheme);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.theme-opt')[themeBtnMap[savedTheme]].classList.add('active');
+    });
 
-    function verifyOwner() {
-      const pin = document.getElementById('inputPinAdmin').value.trim();
-      if (pin === "admin123") {
-        sessionStorage.setItem('_brc_owner_logged', 'true');
-        document.getElementById('adminAuth').style.display = 'none';
-        loadData();
-      } else {
-        alert("PIN Owner Tidak Valid!");
-      }
-    }
-
-    window.addEventListener('load', () => {
-      if (sessionStorage.getItem('_brc_owner_logged') === 'true') {
-        document.getElementById('adminAuth').style.display = 'none';
-        loadData();
+    window.addEventListener('load', async () => {
+      const savedUser = localStorage.getItem('_brc_user');
+      if (savedUser) { 
+        const user = JSON.parse(savedUser);
+        updateDisplayDates(user); 
+        showDashboard(user); 
+      } else { 
+        document.getElementById('loadingScreen').style.display = 'none'; 
       }
     });
 
-    function handleLogoutOwner() {
-      if (confirm("Apakah Anda yakin ingin keluar dari Dashboard Owner?")) {
-        sessionStorage.removeItem('_brc_owner_logged');
-        location.reload();
-      }
-    }
-
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('closed');
-    }
-
-    function showSection(id, elem) {
-      document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
-      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-      document.getElementById(id).style.display = 'block';
-      elem.classList.add('active');
-      document.getElementById('pageTitle').innerText = elem.querySelector('span').innerText;
-    }
-
-    async function loadData() {
+    async function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('loadingScreen').style.display = 'flex';
+      const payload = { kode_toko: document.getElementById('loginKode').value, pin: document.getElementById('loginPin').value, device_id: localDeviceId, device_info: navigator.userAgent };
       try {
-        const res = await fetch(`${API_URL}?action=get_all_data`);
-        const data = await res.json();
-        if (data.success) {
-          renderDashboard(data.users || [], data.modules || []);
+        const res = await fetch(`${API_URL}?action=login`, { method: 'POST', body: JSON.stringify(payload) });
+        const resData = await res.json();
+        if (resData.success) {
+          localStorage.setItem('_brc_user', JSON.stringify(resData.user));
+          updateDisplayDates(resData.user);
+          showDashboard(resData.user);
+        } else alert(resData.message);
+      } catch(err) { alert("Koneksi gagal."); }
+      document.getElementById('loadingScreen').style.display = 'none';
+    }
+
+    function updateDisplayDates(user) {
+      const bannerWarning = document.getElementById('warningExpBanner');
+      if (user.durasi !== 'PERMANENT' && user.expired_at) {
+        const now = new Date();
+        const expDate = new Date(user.expired_at);
+        const diffDays = Math.ceil((expDate - now) / (1000 * 60 * 60 * 24));
+
+        if (diffDays <= 7 && diffDays > 0) {
+          bannerWarning.style.display = 'flex';
+          document.getElementById('badgeSisaHari').innerText = `Sisa: ${diffDays} Hari`;
+          document.getElementById('warningExpMsg').innerText = `Masa layanan tersisa ${diffDays} hari. Harap koordinasi dengan Admin.`;
+        } else {
+          bannerWarning.style.display = 'none';
         }
-      } catch(err) {
-        alert("Gagal menghubungkan ke server Google Sheets!");
-      }
-    }
-
-    function renderDashboard(users, modules) {
-      const now = new Date();
-      const pendingUsers = users.filter(u => u.status === 'PENDING');
-      const activeUsers = users.filter(u => u.status === 'ACTIVE');
-      const nearExpUsers = activeUsers.filter(u => u.durasi !== 'PERMANENT' && u.expired_at).filter(u => {
-        const exp = new Date(u.expired_at);
-        const diffDays = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
-        return diffDays <= 7;
-      });
-
-      document.getElementById('kpiPending').innerText = pendingUsers.length;
-      document.getElementById('kpiAktif').innerText = activeUsers.length;
-      document.getElementById('kpiHabis').innerText = nearExpUsers.length;
-      document.getElementById('kpiModul').innerText = modules.length;
-
-      document.getElementById('countBadgePending').innerText = pendingUsers.length;
-      document.getElementById('countBadgeAktif').innerText = activeUsers.length;
-      document.getElementById('countBadgeHabis').innerText = nearExpUsers.length;
-      document.getElementById('countBadgeModules').innerText = modules.length;
-
-      // 1. Pending Table
-      const tbPending = document.getElementById('tbodyPending');
-      tbPending.innerHTML = '';
-      if (pendingUsers.length === 0) {
-        tbPending.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:30px;">Tidak ada permohonan pendaftaran baru.</td></tr>';
       } else {
-        pendingUsers.forEach(u => {
-          tbPending.innerHTML += `
-            <tr>
-              <td><span class="chip chip-cyan"><b>${u.kode_toko}</b></span></td>
-              <td><b>${u.nama_toko}</b></td>
-              <td><a href="https://wa.me/${u.no_wa}" target="_blank" style="color:var(--primary); text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> ${u.no_wa}</a></td>
-              <td><span class="chip chip-green">${u.durasi}</span></td>
-              <td><a href="https://maps.google.com/?q=${u.lat},${u.lng}" target="_blank" style="color:#10b981; font-weight:700; text-decoration:none;"><i class="fa-solid fa-location-dot"></i> Buka Maps</a></td>
-              <td>
-                <button class="btn btn-acc" onclick="openAccModal('${u.kode_toko}', '${u.durasi}')"><i class="fa-solid fa-check"></i> ACC</button>
-                <button class="btn btn-rej" onclick="updateStatus('${u.kode_toko}', 'REJECTED', '${u.durasi}')"><i class="fa-solid fa-xmark"></i> Tolak</button>
-                <button class="btn btn-rej" onclick="deleteUser('${u.kode_toko}')" title="Hapus Permanen"><i class="fa-solid fa-trash"></i></button>
-              </td>
-            </tr>
-          `;
-        });
+        bannerWarning.style.display = 'none';
       }
 
-      // 2. User Aktif Table
-      const tbAktif = document.getElementById('tbodyAktif');
-      tbAktif.innerHTML = '';
-      if (activeUsers.length === 0) {
-        tbAktif.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:30px;">Belum ada user yang berstatus aktif.</td></tr>';
+      if (user.durasi === 'PERMANENT') {
+        document.getElementById('tglBerakhir').innerText = 'Permanen (Tanpa Batas)';
       } else {
-        activeUsers.forEach(u => {
-          tbAktif.innerHTML += `
-            <tr>
-              <td><b>${u.kode_toko}</b></td>
-              <td><b>${u.nama_toko}</b></td>
-              <td><span class="chip chip-cyan">${u.durasi}</span></td>
-              <td>${u.expired_at ? new Date(u.expired_at).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '<span class="chip chip-green">Permanen</span>'}</td>
-              <td>
-                <button class="btn btn-rej" onclick="updateStatus('${u.kode_toko}', 'BLOCKED', '${u.durasi}')"><i class="fa-solid fa-ban"></i> Blokir</button>
-                <button class="btn btn-rej" onclick="deleteUser('${u.kode_toko}')"><i class="fa-solid fa-trash"></i> Hapus Permanen</button>
-              </td>
-            </tr>
-          `;
-        });
+        const expFormatted = user.expired_at ? new Date(user.expired_at).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '-';
+        document.getElementById('tglBerakhir').innerText = expFormatted;
       }
-
-      // 3. User Mau Habis Table
-      const tbHabis = document.getElementById('tbodyHabis');
-      tbHabis.innerHTML = '';
-      if (nearExpUsers.length === 0) {
-        tbHabis.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:30px;">Semua paket sewa dalam masa aman.</td></tr>';
-      } else {
-        nearExpUsers.forEach(u => {
-          const exp = new Date(u.expired_at);
-          const diffDays = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
-          tbHabis.innerHTML += `
-            <tr>
-              <td><b>${u.kode_toko}</b></td>
-              <td><b>${u.nama_toko}</b></td>
-              <td><span class="chip chip-amber">${diffDays <= 0 ? 'Habis Hari Ini' : diffDays + ' Hari Tersisa'}</span></td>
-              <td><button class="btn btn-extend" onclick="openAccModal('${u.kode_toko}', '1 BULAN')"><i class="fa-solid fa-clock-rotate-left"></i> Perpanjang Sewa</button></td>
-            </tr>
-          `;
-        });
-      }
-
-      // 4. Data Perangkat & GPS (Ada Tombol Hapus User Dummy)
-      const tbDev = document.getElementById('tbodyDevice');
-      tbDev.innerHTML = '';
-      if (users.length === 0) {
-        tbDev.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:30px;">Belum ada data perangkat node.</td></tr>';
-      } else {
-        users.forEach(u => {
-          tbDev.innerHTML += `
-            <tr>
-              <td><b>${u.kode_toko}</b></td>
-              <td>${u.nama_toko}</td>
-              <td><code style="background:var(--input-bg); padding:4px 8px; border-radius:6px; font-size:11px;">${u.device_id || '-'}</code></td>
-              <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${u.device_info || '-'}">${u.device_info || '-'}</td>
-              <td><a href="https://maps.google.com/?q=${u.lat},${u.lng}" target="_blank" style="color:var(--primary); text-decoration:none;"><i class="fa-solid fa-map-pin"></i> (${u.lat}, ${u.lng})</a></td>
-              <td><button class="btn btn-rej" onclick="deleteUser('${u.kode_toko}')"><i class="fa-solid fa-trash"></i> Hapus</button></td>
-            </tr>
-          `;
-        });
-      }
-
-      // 5. Modul Web Table (HAPUS PERMANEN SECARA REALTIME)
-      const tbMod = document.getElementById('tbodyModules');
-      tbMod.innerHTML = '';
-      if (modules.length === 0) {
-        tbMod.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:30px;">Belum ada modul yang terdaftar.</td></tr>';
-      } else {
-        modules.forEach(m => {
-          tbMod.innerHTML += `
-            <tr>
-              <td><code>${m.id || '-'}</code></td>
-              <td><b>${m.nama_modul}</b></td>
-              <td><a href="${m.url}" target="_blank" style="color:var(--primary); text-decoration:none;"><i class="fa-solid fa-link"></i> ${m.url}</a></td>
-              <td><button class="btn btn-rej" onclick="deleteModule('${m.id}', '${m.nama_modul}')"><i class="fa-solid fa-trash"></i> Hapus Permanen</button></td>
-            </tr>
-          `;
-        });
-      }
+      document.getElementById('paketTxt').innerText = user.durasi || "TRIAL/PRO";
     }
 
-    function openAccModal(kode, durasi) {
-      targetKodeSelected = kode;
-      document.getElementById('modalDurasiSelect').value = durasi;
-      document.getElementById('accModal').style.display = 'flex';
-    }
-
-    function closeAccModal() {
-      document.getElementById('accModal').style.display = 'none';
-    }
-
-    async function submitAccConfirm() {
-      const durasi = document.getElementById('modalDurasiSelect').value;
-      await updateStatus(targetKodeSelected, 'ACTIVE', durasi);
-      closeAccModal();
-    }
-
-    async function updateStatus(kode, status, durasi) {
-      await fetch(`${API_URL}?action=update_user_status`, {
-        method: 'POST',
-        body: JSON.stringify({ kode_toko: kode, status: status, durasi: durasi })
-      });
-      loadData();
-    }
-
-    // HAPUS USER / TOKO DUMMY SECARA PERMANEN
-    async function deleteUser(kode) {
-      if (!confirm(`Hapus permanen toko dengan kode '${kode}' dari Google Sheet?`)) return;
-      const res = await fetch(`${API_URL}?action=delete_user`, {
-        method: 'POST',
-        body: JSON.stringify({ kode_toko: kode })
-      });
-      const data = await res.json();
-      alert(data.message || "User dihapus!");
-      loadData();
-    }
-
-    // SIMPAN MODUL BARU
-    async function saveModule() {
-      const name = document.getElementById('modName').value.trim();
-      const url = document.getElementById('modUrl').value.trim();
-      if (!name || !url) return alert("Lengkapi nama modul dan URL!");
+    async function showDashboard(user) {
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('headerUserInfo').style.display = 'flex';
+      document.getElementById('portalDashboard').style.display = 'block';
       
-      await fetch(`${API_URL}?action=add_module`, {
-        method: 'POST',
-        body: JSON.stringify({ nama_modul: name, url: url })
-      });
-      document.getElementById('modName').value = '';
-      document.getElementById('modUrl').value = '';
-      loadData();
+      document.getElementById('cardTokoName').innerText = user.nama_toko;
+      document.getElementById('cardTokoKode').innerText = user.kode_toko;
+      
+      await loadModulesClient(user);
+      document.getElementById('loadingScreen').style.display = 'none';
     }
 
-    // HAPUS MODUL PERMANEN (LANGSUNG HILANG DI HP CLIENT)
-    async function deleteModule(id, name) {
-      if (!confirm(`Hapus permanen modul '${name}' dari server pusat? Modul akan langsung hilang di seluruh HP klien.`)) return;
-      const res = await fetch(`${API_URL}?action=delete_module`, {
-        method: 'POST',
-        body: JSON.stringify({ id: id })
-      });
-      const data = await res.json();
-      alert(data.message || "Modul berhasil dihapus permanen!");
-      loadData();
+    // =========================================================================
+    // ARRAY GAMBAR CADANGAN (FALLBACK) BIAR 100% PASTI BEDA SEMUA
+    // =========================================================================
+    const fallbackIcons = [
+      { url: 'https://img.icons8.com/fluency/96/dashboard-layout.png', glow: '#8b5cf6' }, 
+      { url: 'https://img.icons8.com/fluency/96/data-configuration.png', glow: '#38bdf8' },
+      { url: 'https://img.icons8.com/fluency/96/rocket.png', glow: '#f43f5e' },            
+      { url: 'https://img.icons8.com/fluency/96/security-shield-green.png', glow: '#10b981' }, 
+      { url: 'https://img.icons8.com/fluency/96/globe.png', glow: '#0ea5e9' },             
+      { url: 'https://img.icons8.com/fluency/96/puzzle.png', glow: '#f59e0b' }             
+    ];
+
+    // FUNGSI PINTAR: Cocokin Kata Kunci Dulu -> Kalau Gagal, Pakai Sistem Antrian
+    function getContextualRealImage(modulName, index) {
+      const n = modulName.toLowerCase();
+      
+      // Kasir / Jual
+      if (n.includes('kasir') || n.includes('pos') || n.includes('jual') || n.includes('transaksi') || n.includes('pay')) {
+        return { url: 'https://img.icons8.com/fluency/96/cash-register.png', glow: '#10b981' };
+      }
+      
+      // == UPDATE: CETAK / SELISIH / STRUK / PRINT == 
+      if (n.includes('cetak') || n.includes('print') || n.includes('selisih') || n.includes('struk') || n.includes('resi') || n.includes('dokumen')) {
+        return { url: 'https://img.icons8.com/fluency/96/print.png', glow: '#6366f1' }; // Printer (Indigo Glow)
+      }
+
+      // Gudang / Stok / Barang
+      if (n.includes('gudang') || n.includes('stok') || n.includes('inventori') || n.includes('produk') || n.includes('barang')) {
+        return { url: 'https://img.icons8.com/fluency/96/open-box.png', glow: '#f59e0b' };
+      }
+      // Laporan / Statistik
+      if (n.includes('laporan') || n.includes('report') || n.includes('analitik') || n.includes('statistik') || n.includes('chart')) {
+        return { url: 'https://img.icons8.com/fluency/96/combo-chart.png', glow: '#8b5cf6' };
+      }
+      // Karyawan / Akun / Member
+      if (n.includes('karyawan') || n.includes('hr') || n.includes('pelanggan') || n.includes('user') || n.includes('member') || n.includes('akun')) {
+        return { url: 'https://img.icons8.com/fluency/96/user-group-man-man.png', glow: '#06b6d4' };
+      }
+      // Keuangan / Uang
+      if (n.includes('uang') || n.includes('finance') || n.includes('akuntansi') || n.includes('biaya') || n.includes('kas')) {
+        return { url: 'https://img.icons8.com/fluency/96/money-bag.png', glow: '#fbbf24' };
+      }
+      
+      // Diskon / Promo
+      if (n.includes('promo') || n.includes('diskon') || n.includes('voucher') || n.includes('sale')) {
+        return { url: 'https://img.icons8.com/fluency/96/discount.png', glow: '#ec4899' };
+      }
+
+      // Pengaturan / Sistem
+      if (n.includes('atur') || n.includes('setting') || n.includes('konfigurasi') || n.includes('sistem')) {
+        return { url: 'https://img.icons8.com/fluency/96/gear.png', glow: '#14b8a6' };
+      }
+      
+      // JIKA NAMA MODUL UNIK & GAK ADA DI KATA KUNCI DI ATAS:
+      return fallbackIcons[index % fallbackIcons.length];
     }
+
+    async function loadModulesClient(user) {
+      const res = await fetch(`${API_URL}?action=get_modules_client&_t=${Date.now()}`);
+      const data = await res.json();
+      const container = document.getElementById('modulesContainer');
+      container.innerHTML = '';
+
+      if (data.modules && data.modules.length > 0) {
+        document.getElementById('totalModulBadge').innerText = `${data.modules.length} Nodes`;
+        
+        data.modules.forEach((mod, index) => {
+          // Ambil Gambar Nyata dengan index antrian biar pasti beda!
+          const imgData = getContextualRealImage(mod.nama_modul, index);
+          
+          const card = document.createElement('div');
+          card.className = 'module-card';
+          
+          card.innerHTML = `
+            <div class="real-icon-stage" style="--icon-glow: ${imgData.glow};">
+              <img src="${imgData.url}" class="real-mod-img" alt="${mod.nama_modul}">
+            </div>
+            
+            <h3 class="mod-title">${mod.nama_modul}</h3>
+            <p class="mod-desc">Sinkronisasi operasional 2 arah (Real-Time).</p>
+            
+            <div class="kredensial-box">
+              <span style="color:var(--text-muted);"><i class="fa-solid fa-fingerprint"></i> ID: ${user.kode_toko}</span>
+              <span style="color:var(--text-muted);"><i class="fa-solid fa-lock"></i> PIN: ***</span>
+            </div>
+
+            <button class="btn-launch-modern" onclick="openInternalModule('${mod.nama_modul}', '${mod.url}')">
+              INITIALIZE <i class="fa-solid fa-bolt" style="margin-left:4px;"></i>
+            </button>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    function openInternalModule(nama, url) {
+      document.getElementById('viewerModulTitle').innerText = nama;
+      document.getElementById('internalFrame').src = url;
+      document.getElementById('iframeViewerModal').style.display = 'flex';
+    }
+    function closeModuleViewer() {
+      document.getElementById('internalFrame').src = '';
+      document.getElementById('iframeViewerModal').style.display = 'none';
+    }
+    function handleLogout() { localStorage.removeItem('_brc_user'); location.reload(); }
   </script>
 </body>
 </html>
